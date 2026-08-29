@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net6.0</TargetFramework>
+        <Nullable>disable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Description>CrewLocker</Description>
+        <Authors>LimeAU</Authors>
+        <Platforms>Windows;Android</Platforms>
+        <LangVersion>12.0</LangVersion>
+        <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
+    </PropertyGroup>
+    
+    <PropertyGroup Condition="'$(AmongUs)' == ''">
+        <AmongUs>C:\Program Files\Epic Games\AmongUs</AmongUs>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Platform)' == 'Android'">
+        <DefineConstants>$(DefineConstants);ANDROID</DefineConstants>
+    </PropertyGroup>
+    
+    <ItemGroup>
+        <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.8.18" PrivateAssets="all" />
+        <PackageReference Include="AmongUs.GameLibs.Android" Version="2026.8.18" Condition="'$(Platform)' == 'Android'" />
+        <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" Private="false" ExcludeAssets="runtime;native" />
+    </ItemGroup>
+    
+    <ItemGroup>
+        <EmbeddedResource Include=".\Resources\**" />
+    </ItemGroup>
+
+</Project>
