@@ -7,7 +7,6 @@ using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using InnerNet;
-using Unity.Services.Analytics.Internal;
 
 namespace CrewLocker;
 
@@ -17,7 +16,6 @@ public class Locker : BasePlugin
 {
     public static Locker Instance;
     public static ManualLogSource Logger;
-    public Dispatcher dispatcher;
     public Harmony harmony = new Harmony("com.Limeau.CrewLocker");
         
     public override void Load()
