@@ -1,5 +1,7 @@
 ﻿using HarmonyLib;
 
+namespace CrewLocker;
+
 [HarmonyPatch(typeof(ModManager), nameof(ModManager.LateUpdate))]
 class ModManagerLateUpdatePatch
 {
