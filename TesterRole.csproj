@@ -4,7 +4,7 @@
         <TargetFramework>net6.0</TargetFramework>
         <Nullable>disable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
-        <Description>CrewLocker</Description>
+        <Description>TesterRole</Description>
         <Authors>LimeAU</Authors>
         <Platforms>Windows;Android</Platforms>
         <LangVersion>12.0</LangVersion>
@@ -31,6 +31,12 @@
     
     <ItemGroup>
         <EmbeddedResource Include=".\Hats\**" />
+    </ItemGroup>
+    
+    <ItemGroup>
+      <Reference Include="TOHO">
+        <HintPath>..\TownofHost-Optimized\TOHO\bin\Release\net6.0\TOHO.dll</HintPath>
+      </Reference>
     </ItemGroup>
 
 </Project>
