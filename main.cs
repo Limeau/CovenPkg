@@ -87,7 +87,6 @@ public class Role : BasePlugin
         var jinx = new CustomRoles("Limeau.Jinx", "Jinx", "Reject kills from your threats", "When someone attempts to kill the Jinx, they will not be killed and will kill their killer. However, the Jinx can only do this so many times.\n\nWith the Necronomicon, the Jinx's kill cooldown will be set to 0 after being attacked.", CovenColor, RoleTypes.Impostor, RoleCategories.CovenPower);
         JinxAbilityUses = new NumberOptionItem("Limeau.Jinx.AbilityUses", "Ability Uses", OptionTabs.RoleSetting, 2, 1, 4, 1);
         jinx.SetupAdvancedNumberOption(JinxAbilityUses);
-        jinx.SetupCustomOption();
         jinx.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
             JinxAbilityUsesGame = JinxAbilityUses.Value;
@@ -111,8 +110,6 @@ public class Role : BasePlugin
                 else target.ResetKillCooldown();
             }
         }), isTarget: true, allow: false);
-        Main.AllRoles.Remove("Jinx");
-        Main.AllRoles.Add("Jinx", jinx);
 
         var medusa = new CustomRoles("Limeau.Medusa", "Medusa", "Stone players!",
             "The Medusa can use their kill button to either kill a player, or stone a player (freezing them in place). A player remains stoned until a meeting. Use the Vanish button to switch between modes.\n\nWith the Necronomicon, bodies killed by the Medusa will be unreportable.",
@@ -166,5 +163,23 @@ public class Role : BasePlugin
             }
 
         }), isKiller: true, allow: false);
+        
+        collusioner.SetupCustomOption();
+        conjurer.SetupCustomOption();
+        jinx.SetupCustomOption();
+        medusa.SetupCustomOption();
+        necromancer.SetupCustomOption();
+
+        Main.AllRoles.Remove("Collusioner");
+        Main.AllRoles.Add("Collusioner", collusioner);
+        Main.AllRoles.Remove("Conjurer");
+        Main.AllRoles.Add("Conjurer", conjurer);
+        Main.AllRoles.Remove("Jinx");
+        Main.AllRoles.Add("Jinx", jinx);
+        Main.AllRoles.Remove("Medusa");
+        Main.AllRoles.Add("Medusa", medusa);
+        Main.AllRoles.Remove("Necromancer");
+        Main.AllRoles.Add("Necromancer", necromancer);
+        
     }
 }
