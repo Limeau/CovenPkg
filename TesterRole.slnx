@@ -1,7 +1,0 @@
-<Solution>
-    <Configurations>
-        <BuildType Name="Release" />
-    </Configurations>
-    <Project Path="TesterRole.csproj">
-    </Project>
-</Solution>
