@@ -8,24 +8,48 @@ using BepInEx.Unity.IL2CPP;
 using BepInEx.Unity.IL2CPP.Utils.Collections;
 using InnerNet;
 using TOHO;
+using UnityEngine.Events;
 
 namespace TesterRole;
 
-[BepInPlugin("com.Limeau.TesterRole", "TesterRole", "1.0.0")]
+[BepInPlugin("com.Limeau.CovenPkg", "CovenPkg", "1.0.0")]
 [BepInDependency("com.Limeau.TownofHostOptimized")]
 [BepInProcess("Among Us.exe")]
 public class Role : BasePlugin
 {
     public static ManualLogSource Logger;
-    public Harmony harmony = new("com.Limeau.TesterRole");
+    public Harmony harmony = new("com.Limeau.CovenPkg");
     public static Role Instance;
-    public static CustomRoles TesterRole;
+
+    public static NumberOptionItem JinxAbilityUses;
+    public static float JinxAbilityUsesGame;
     public override void Load()
     {
         Instance = this;
-        Logger = BepInEx.Logging.Logger.CreateLogSource("TesterRole");
-        TesterRole = new CustomRoles("Limeau.Tester", "Tester", "I'm a tester yippee!", "Yay! I am a tester! I test things, it's fun!", "#808080", RoleTypes.Crewmate, RoleCategories.CrewmateSupport);
-        TesterRole.SetupAdvancedBooleanOption(new BooleanOptionItem(".Test", "Test Bool", OptionTabs.RoleSetting, false));
-        TesterRole.SetupCustomOption();
+        Logger = BepInEx.Logging.Logger.CreateLogSource("CovenPkg");
+        var jinx = new CustomRoles("Limeau.Jinx", "Jinx", "Reject kills and use them as Ammo", "When the Jinx is killed, they will not be killed and will kill their killer, also setting their kill cooldown to 0. However, if the Jinx's kill cooldown is up, the Jinx will die.", "#9933ff", RoleTypes.Impostor, RoleCategories.CovenPower);
+        JinxAbilityUses = new NumberOptionItem("Limeau.Jinx.AbilityUses", "Ability Uses", OptionTabs.RoleSetting, 2, 1, 4, 1);
+        jinx.SetupAdvancedNumberOption(JinxAbilityUses);
+        jinx.SetupCustomOption();
+        jinx.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl killer) =>
+        {
+            JinxAbilityUsesGame = JinxAbilityUses.Value;
+        }));
+        jinx.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            if (target.killTimer <= 0 || JinxAbilityUsesGame < 1)
+            {
+                killer.MurderPlayer(target);
+            }
+            else
+            {
+                JinxAbilityUsesGame -= 1;
+                target.MurderPlayer(killer);
+                target.SetKillTimer(0);
+                target.RpcGuardAndKill();
+            }
+        }), isTarget: true, allow: false);
+        Main.AllRoles.Remove("Jinx");
+        Main.AllRoles.Add("Jinx", jinx);
     }
 }
