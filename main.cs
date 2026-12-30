@@ -27,7 +27,7 @@ public class Role : BasePlugin
     {
         Instance = this;
         Logger = BepInEx.Logging.Logger.CreateLogSource("CovenPkg");
-        var jinx = new CustomRoles("Limeau.Jinx", "Jinx", "Reject kills from your threats", "When someone attempts to kill the Jinx, they will not be killed and will kill their killer. However, the Jinx can only do this so many times.", "#9933ff", RoleTypes.Impostor, RoleCategories.CovenPower);
+        var jinx = new CustomRoles("Limeau.Jinx", "Jinx", "Reject kills from your threats", "When someone attempts to kill the Jinx, they will not be killed and will kill their killer. However, the Jinx can only do this so many times.\n\nWith the Necronomicon, the Jinx's kill cooldown will be set to 0 after being attacked.", "#9933ff", RoleTypes.Impostor, RoleCategories.CovenPower);
         JinxAbilityUses = new NumberOptionItem("Limeau.Jinx.AbilityUses", "Ability Uses", OptionTabs.RoleSetting, 2, 1, 4, 1);
         jinx.SetupAdvancedNumberOption(JinxAbilityUses);
         jinx.SetupCustomOption();
@@ -46,7 +46,12 @@ public class Role : BasePlugin
             {
                 JinxAbilityUsesGame -= 1;
                 target.MurderPlayer(killer);
-                target.ResetKillCooldown();
+                if (CovenManager.NecronomiconHolder == target.PlayerId)
+                {
+                    target.SetKillTimer(0);
+                    target.RpcGuardAndKill();
+                }
+                else target.ResetKillCooldown();
             }
         }), isTarget: true, allow: false);
         Main.AllRoles.Remove("Jinx");
