@@ -27,7 +27,7 @@ public class Role : BasePlugin
     {
         Instance = this;
         Logger = BepInEx.Logging.Logger.CreateLogSource("CovenPkg");
-        var jinx = new CustomRoles("Limeau.Jinx", "Jinx", "Reject kills and use them as Ammo", "When the Jinx is killed, they will not be killed and will kill their killer, also setting their kill cooldown to 0. However, if the Jinx's kill cooldown is up, the Jinx will die.", "#9933ff", RoleTypes.Impostor, RoleCategories.CovenPower);
+        var jinx = new CustomRoles("Limeau.Jinx", "Jinx", "Reject kills from your threats", "When someone attempts to kill the Jinx, they will not be killed and will kill their killer. However, the Jinx can only do this so many times.", "#9933ff", RoleTypes.Impostor, RoleCategories.CovenPower);
         JinxAbilityUses = new NumberOptionItem("Limeau.Jinx.AbilityUses", "Ability Uses", OptionTabs.RoleSetting, 2, 1, 4, 1);
         jinx.SetupAdvancedNumberOption(JinxAbilityUses);
         jinx.SetupCustomOption();
@@ -37,16 +37,16 @@ public class Role : BasePlugin
         }));
         jinx.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
-            if (target.killTimer <= 0 || JinxAbilityUsesGame < 1)
+            if (JinxAbilityUsesGame < 1)
             {
                 killer.MurderPlayer(target);
+                killer.ResetKillCooldown();
             }
             else
             {
                 JinxAbilityUsesGame -= 1;
                 target.MurderPlayer(killer);
-                target.SetKillTimer(0);
-                target.RpcGuardAndKill();
+                target.ResetKillCooldown();
             }
         }), isTarget: true, allow: false);
         Main.AllRoles.Remove("Jinx");
